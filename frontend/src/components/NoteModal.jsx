@@ -1,7 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import axios from 'axios'
-import api from './api.js'
+import api from '../api.js'
 const NoteModal = ({ isOpen, onClose, note, onSave }) => {
     const [title , setTitle] = useState(''); // we are using this state to store the title of the note we are creating. We are initializing it with an empty string because when the component is first loaded, we don't have any title to display. So we will get the title from the input field and set the title state to that information.
     const [description , setDescription] = useState(''); // we are using this state to store the description of the note we are creating. We are initializing it with an empty string because when the component is first loaded, we don't have any description to display. So we will get the description from the input field and set the description state to that information.

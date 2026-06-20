@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import axios from 'axios'
 import NoteModal from './NoteModal'
 import {useLocation} from 'react-router-dom';
-import api from './api.js'
+import api from '../api.js'
 // import { set } from 'mongoose'
 
 const Home = () => {
