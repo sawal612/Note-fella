@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import axios from 'axios'
+import api from './api.js'
 const NoteModal = ({ isOpen, onClose, note, onSave }) => {
     const [title , setTitle] = useState(''); // we are using this state to store the title of the note we are creating. We are initializing it with an empty string because when the component is first loaded, we don't have any title to display. So we will get the title from the input field and set the title state to that information.
     const [description , setDescription] = useState(''); // we are using this state to store the description of the note we are creating. We are initializing it with an empty string because when the component is first loaded, we don't have any description to display. So we will get the description from the input field and set the description state to that information.
@@ -21,10 +22,10 @@ const NoteModal = ({ isOpen, onClose, note, onSave }) => {
                 }
             }
             if(note) {
-                const {data} = await axios.put(`api/notes/${note._id}` , payload , config); // we are sending a PUT request to the server to update the note with the new title and description. We are sending the note id in the request URL so that the server can find the note we want to update. We are sending the payload in the request body so that the server can update the note with this information. We are sending the config object in the request header so that the server can verify that the user is authenticated and authorized to update this note.
+                const {data} = await api.put(`api/notes/${note._id}` , payload , config); // we are sending a PUT request to the server to update the note with the new title and description. We are sending the note id in the request URL so that the server can find the note we want to update. We are sending the payload in the request body so that the server can update the note with this information. We are sending the config object in the request header so that the server can verify that the user is authenticated and authorized to update this note.
                 onSave(data); // we are calling the onSave function that we got from the parent component and passing the updated note data to it so that the parent component can update the notes state with this new information.
             } else {
-                const {data} = await axios.post('api/notes', payload, config); // we are sending a POST request to the server to create a new note. We are sending the payload in the request body so that the server can create a new note with this information. We are sending the config object in the request header so that the server can verify that the user is authenticated and authorized to create a new note.
+                const {data} = await api.post('api/notes', payload, config); // we are sending a POST request to the server to create a new note. We are sending the payload in the request body so that the server can create a new note with this information. We are sending the config object in the request header so that the server can verify that the user is authenticated and authorized to create a new note.
                 onSave(data); // we are calling the onSave function that we got from the parent component and passing the newly created note data to it so that the parent component can update the notes state with this new information.
             }
             setTitle(''); // we are setting the title state to an empty string to clear the input field after the note is created or updated. We are using the setTitle function to update the title state because we are using useState hook to create the title state and setTitle function is used to update the state.

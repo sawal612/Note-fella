@@ -6,6 +6,7 @@ import Login from './components/Login'
 import Register from './components/Register';
 import Home from './components/Home';
 import axios from 'axios';
+import api from './api.js';
 
 const App = () => {
   const [user, setUser] = useState(null); // we are storing the user information in the state so that we can use it in the Navbar component to display the username and also to check if the user is logged in or not. We are initializing it with undefined because when the app is first loaded, we don't know if the user is logged in or not. So we will check for the token in local storage and if it is present then we will set the user state to the user information we received from the server.
@@ -19,7 +20,7 @@ const App = () => {
         return; // we can return from the function because we don't need to fetch the user information from the server if there is no token in local storage.
       }
         try {
-          const { data } = await axios.get('/api/users/me', {
+          const { data } = await api.get('/api/users/me', {
             headers: {
               Authorization: `Bearer ${token}`
             }

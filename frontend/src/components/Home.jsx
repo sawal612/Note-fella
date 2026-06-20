@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import axios from 'axios'
 import NoteModal from './NoteModal'
 import {useLocation} from 'react-router-dom';
+import api from './api.js'
 // import { set } from 'mongoose'
 
 const Home = () => {
@@ -23,7 +24,7 @@ const Home = () => {
         setError('No authentication token found. Please log in.'); // if there is no token in local storage then we can set the error state to this message because it means that the user is not logged in and we don't want to delete the note from the server if the user is not logged in.
         return; // we can return from the function because we don't need to delete the note from the server if there is no token in local storage.
       }
-      await axios.delete(`/api/notes/${id}` , {
+      await api.delete(`/api/notes/${id}` , {
         headers: {
           Authorization: `Bearer ${token}` // we are sending the token in the headers of the request to the server to delete the note. We are using Bearer authentication because it is a standard way of sending the token in the headers of the request. We are using template literals to concatenate the token with the string 'Bearer '.
         }
@@ -44,7 +45,7 @@ const Home = () => {
       const searchParams = new URLSearchParams(location.search); // we are using the URLSearchParams API to get the search query from the URL. We are using location.search to get the search query from the URL because it contains the query string of the URL. We are using the URLSearchParams API to parse the query string and get the value of the search parameter.
       const search = searchParams.get('search') || ""; // we are using the get method of the URLSearchParams API to get the value of the search parameter from the query string. We are using the search variable to store the value of the search parameter because we will use it in the request to the server to get the notes that match the search query.
 
-      const { data } = await axios.get('/api/notes' , {
+      const { data } = await api.get('/api/notes' , {
         headers: {
           Authorization: `Bearer ${token}` // we are sending the token in the headers of the request to the server to get the notes. We are using Bearer authentication because it is a standard way of sending the token in the headers of the request. We are using template literals to concatenate the token with the string 'Bearer '.
         }

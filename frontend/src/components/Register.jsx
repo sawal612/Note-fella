@@ -2,6 +2,7 @@ import React from 'react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
+import api from './api.js'
 
 
 const Register = ({ setUser }) => {
@@ -13,7 +14,7 @@ const Register = ({ setUser }) => {
   const handleSubmit = async (e) => {
     e.preventDefault(); // because we don't want the page to refresh after submitting the form
     try {
-      const { data } = await axios.post('/api/users/register' , { email , password , username})  // destucturing the response to get the data object which contains the token
+      const { data } = await api.post('/api/users/register' , { email , password , username})  // destucturing the response to get the data object which contains the token
       localStorage.setItem('token' , data.token) // storing the token we received from the server in local storage
       setUser(data) // storing the user information in the parent component
       navigate('/') // redirecting the user to the home page after successful registration
